@@ -47,7 +47,7 @@ tokens, no new colours. Firmware: no dynamic allocation, loop never blocks.
 ## Commits
 
 [Conventional Commits](https://www.conventionalcommits.org):
-`<type>(<scope>): <summary>`, lowercase, imperative, no full stop.
+`<type>(<scope>): <summary>`, lowercase, imperative.
 
 - Types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`,
   `ci`, `chore`, `revert`.
@@ -69,7 +69,8 @@ GPL. Generated code is your responsibility like anything else you submit.
 From `main`:
 
 1. Bump the version in `python/pyproject.toml`, `python/package.xml`,
-   `python/src/hhart/__init__.py`, `ui/package.json` and `CITATION.cff`.
+   `python/src/hhart/__init__.py`, `ui/package.json` and `CITATION.cff`, and the
+   pinned tags in `README.md` (`--branch`) and `ui/README.md` (`#v`).
    `tests/test_cli.py` checks they match.
 2. Rename `## [Unreleased]` in `CHANGELOG.md` to the version.
 3. Commit `chore(repo): release vX.Y.Z`, then

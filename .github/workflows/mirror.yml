@@ -10,6 +10,9 @@ on:
         description: Tag to mirror, e.g. v0.1.1
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   mirror:
     runs-on: ubuntu-latest
@@ -19,13 +22,13 @@ jobs:
           - { prefix: ui, repo: HHART-UI }
           - { prefix: python, repo: HHART-Python }
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.tag }}
           fetch-depth: 0
-          # Else checkout's GITHUB_TOKEN overrides MIRROR_TOKEN on push
+          # Else GITHUB_TOKEN overrides MIRROR_TOKEN
           persist-credentials: false
-      # No --force, so mirroring an old tag can't rewind a mirror
+      # Never rewind the mirror
       - env:
           TOKEN: ${{ secrets.MIRROR_TOKEN }}
           TAG: ${{ inputs.tag }}

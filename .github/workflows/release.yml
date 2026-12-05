@@ -4,6 +4,9 @@ on:
   push:
     tags: ["v*.*.*"]
 
+permissions:
+  contents: read
+
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
@@ -16,8 +19,8 @@ jobs:
       contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: The tag matches every version and has a changelog entry
@@ -29,11 +32,11 @@ jobs:
           grep -q "__version__ = \"$v\"" python/src/hhart/__init__.py
           grep -q "\"version\": \"$v\"" ui/package.json
           grep -q "^## \[$v\]" CHANGELOG.md
-      - uses: astral-sh/setup-uv@v10.3.3  # No major tags past v7
-      # Wheel from source tree, sdist lacks ../template
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      # sdist lacks ../template
       - run: uv build --sdist python --out-dir dist && uv build --wheel python --out-dir dist
-      # Before the GitHub release, so a failed upload leaves no release
-      - uses: pypa/gh-action-pypi-publish@release/v1
+      # No release without the upload
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: dist/
       - run: awk -v v="## [${GITHUB_REF_NAME#v}]" 'index($0, v) == 1 {f=1; next} /^## \[/ {f=0} f' CHANGELOG.md > notes.md
