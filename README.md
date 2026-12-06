@@ -17,6 +17,7 @@ ROS on any OS.
 > meantime, the [template](template/) is the best guide to how a robot is laid
 > out: the core, the adapters, the operator UI in
 > [apps/web](template/software/apps/web/) and the tests that check the rules.
+> hopefully I can get the tool stable for a V1.0.0 release by late Jan or Feb, but there are ALOT of features to be added on top. It is not just  a matter of stabilising
 
 - Robot logic lives in a core with no ROS or I/O.
 - ROS and hardware sit behind adapters.
