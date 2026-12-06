@@ -13,7 +13,7 @@ jobs:
 
   release:
     needs: ci
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     environment: pypi
     permissions:
       contents: write
