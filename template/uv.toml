@@ -1,0 +1,2 @@
+exclude-newer = "7 days"  # Supply-chain cooldown
+exclude-newer-package = { hhart = false }  # Pinned in CI

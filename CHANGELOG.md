@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+- Workflows default to read-only and pin actions by SHA, here and in the template. Dependabot
+  bumps the pins after a week.
+- `uv.toml` skips PyPI releases under a week old. A robot's skips the same except `hhart`, which
+  its CI pins.
+- A robot's CI uses `--frozen-lockfile` once it has a `pnpm-lock.yaml`.
+
 ## [0.1.1] - 2026-11-08
 
 - vite 8, vitest 5 and @vitejs/plugin-react 6 in `ui/` and the template's apps. Fixes 29
